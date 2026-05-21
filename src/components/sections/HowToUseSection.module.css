@@ -1,0 +1,176 @@
+.howTo {
+  background: #EEF5FF;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.howTo .section-subtitle {
+  max-width: 520px;
+  margin: 0 auto 48px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* Row containing cards + connectors */
+.stepsRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Each card + its connector wrapper */
+.stepWrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 340px;
+}
+
+/* Dashed connector line */
+.connector {
+  width: 64px;
+  flex-shrink: 0;
+  height: 0;
+  border-top: 2.5px dashed #A5C4F3;
+  transform-origin: left;
+  margin-top: -60px; /* align with image center area */
+}
+
+/* Card itself */
+.stepCard {
+  flex: 1;
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 24px 28px;
+  border: 1.5px solid #E3EEFF;
+  box-shadow: 0 4px 24px rgba(59, 130, 246, 0.07);
+  cursor: default;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Image + badge row */
+.imageWrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+/* Circular image container */
+.avatarCircle {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.stepImg {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.18);
+}
+
+/* Step number badge on top-left of image */
+.numberBadge {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3B82F6;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #fff;
+  box-shadow: 0 3px 10px rgba(59, 130, 246, 0.4);
+}
+
+/* "Langkah N" label */
+.stepLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: #3B82F6;
+  white-space: nowrap;
+}
+
+/* Card text content */
+
+.stepTitle {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #111827;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.stepDesc {
+  font-size: 13px;
+  color: #6B7280;
+  line-height: 1.75;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .stepsRow {
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .stepWrapper {
+    flex-direction: column;
+    max-width: 280px;
+    align-items: stretch;
+  }
+
+  .connector {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .stepsRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .stepWrapper {
+    max-width: 100%;
+  }
+
+  .stepCard {
+    padding: 22px 20px;
+  }
+
+  .avatarCircle,
+  .stepImg {
+    width: 72px;
+    height: 72px;
+  }
+
+  .stepTitle {
+    font-size: 13px;
+  }
+
+  .stepDesc {
+    font-size: 12.5px;
+  }
+}

@@ -1,0 +1,164 @@
+/* =============================================
+   FOOTER CTA — Centered Blue Banner Card
+   ============================================= */
+
+.section {
+  padding: 32px 0 0;
+  background: #f0f5ff;
+  overflow: hidden;
+}
+
+/* Big blue rounded card */
+.card {
+  background: linear-gradient(135deg, #1a3fa8 0%, #2563EB 55%, #1e56d4 100%);
+  border-radius: 24px;
+  padding: 64px 48px 56px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* ── Decorative circles ─────────────────────── */
+
+.circleLeft {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 36px solid rgba(255, 255, 255, 0.07);
+  top: 50%;
+  left: -60px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.circleRight {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 30px solid rgba(255, 255, 255, 0.07);
+  top: 50%;
+  right: -50px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ── Center content ─────────────────────────── */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.heading {
+  font-size: clamp(24px, 3.5vw, 38px);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+}
+
+.desc {
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+/* White pill button */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 36px;
+  background: #fff;
+  color: #1E40AF;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+  transition: all 0.22s ease;
+  border: none;
+}
+
+/* ── Pagination dots ────────────────────────── */
+
+.dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.dotActive {
+  width: 20px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 24px 0 0;
+  }
+
+  .card {
+    padding: 48px 28px 44px;
+    border-radius: 20px;
+  }
+
+  .circleLeft,
+  .circleRight {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 40px 20px 40px;
+    border-radius: 16px;
+  }
+
+  .heading {
+    font-size: 22px;
+  }
+
+  .desc {
+    font-size: 13px;
+  }
+
+  .btnPrimary {
+    font-size: 13px;
+    padding: 13px 28px;
+  }
+}

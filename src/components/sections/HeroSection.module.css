@@ -1,0 +1,473 @@
+/* =============================================
+   HERO SECTION – Glossy Glass Image + Blue Glow
+   ============================================= */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0 72px;
+  position: relative;
+  overflow: hidden;
+  background: #f8faff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ── BACKGROUND ──────────────────────────────── */
+
+.bgDots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #dde6f0 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Blue blob – top right */
+.bgBlob1 {
+  position: absolute;
+  top: -160px;
+  right: -60px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.13) 0%, transparent 68%);
+  pointer-events: none;
+  filter: blur(56px);
+}
+
+/* Indigo blob – bottom left */
+.bgBlob2 {
+  position: absolute;
+  bottom: -130px;
+  left: -80px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 68%);
+  pointer-events: none;
+  filter: blur(64px);
+}
+
+/* ── LAYOUT ─────────────────────────────────── */
+
+.heroInner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* ── LEFT: TEXT ──────────────────────────────── */
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #bfdbfe;
+  background: #eff6ff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 26px;
+  width: fit-content;
+}
+
+.badgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  flex-shrink: 0;
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+
+/* Headline */
+.headline {
+  font-size: clamp(24px, 2.8vw, 40px);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+
+.headlineBlue {
+  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+  font-weight: 800;
+  display: inline;
+  -webkit-text-stroke: 1.9px #2563eb;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 0.5px rgba(37, 99, 235, 0.4));
+  letter-spacing: 1px;
+}
+
+/* Sub-headline */
+.subHeadline {
+  font-size: clamp(14px, 1.4vw, 15.5px);
+  color: #64748b;
+  line-height: 1.85;
+  margin-bottom: 36px;
+  max-width: 440px;
+}
+
+/* CTA Button */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 28px rgba(59, 130, 246, 0.38);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btnPrimary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-2px);
+}
+
+.btnPrimary em {
+  font-style: italic;
+}
+
+/* ── RIGHT: GLOSSY GLASS IMAGE ───────────────── */
+
+.mockupWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Blue glow shadow behind the image */
+.glowBehind {
+  position: absolute;
+  inset: -18px -10px -18px -10px;
+  border-radius: 40px;
+  background: linear-gradient(
+    140deg,
+    rgba(59, 130, 246, 0.55) 0%,
+    rgba(99, 102, 241, 0.4) 50%,
+    rgba(37, 99, 235, 0.5) 100%
+  );
+  filter: blur(38px);
+  opacity: 0.55;
+  z-index: 0;
+  animation: glowBreath 4s ease-in-out infinite alternate;
+}
+
+@keyframes glowBreath {
+  from { opacity: 0.42; filter: blur(34px); transform: scale(0.98); }
+  to   { opacity: 0.62; filter: blur(44px); transform: scale(1.02); }
+}
+
+/* Glass frame around image */
+.glassFrame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.9) inset,
+    0 28px 72px rgba(59, 130, 246, 0.2),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The hero image */
+.heroImg {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  border-radius: 28px;
+}
+
+/* Top glossy shine overlay */
+.glassShine {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+/* ── FLOATING BADGES ─────────────────────────── */
+
+.floatBadge {
+  position: absolute;
+  background: linear-gradient(
+    160deg,
+    rgba(224, 219, 219, 0.62) 0%,
+    rgb(242, 237, 237) 100%
+  );
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border-radius: 16px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow:
+    0 8px 32px rgba(242, 237, 237, 0.804),
+    0 1.5px 6px rgba(246, 244, 244, 0.737),
+    inset 0 1.5px 0 rgba(214, 213, 213, 0.85),
+    inset 0 -1px 0 rgb(246, 243, 243);
+  border: 1px solid rgba(234, 232, 232, 0.869);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* Badge positions matching reference */
+.badgeLeft {
+  left: -5%;
+  top: 42%;
+  animation: floatUD 3.6s ease-in-out infinite alternate;
+}
+
+.badgeTopRight {
+  top: 9%;
+  right: 3%;
+  animation: floatUD 3.0s ease-in-out infinite alternate;
+  animation-delay: -1.4s;
+}
+
+.badgeBottomRight {
+  bottom: 9%;
+  right: 3%;
+  animation: floatUD 4.0s ease-in-out infinite alternate;
+  animation-delay: -2.6s;
+}
+
+@keyframes floatUD {
+  from { transform: translateY(0px); }
+  to   { transform: translateY(-10px); }
+}
+
+/* Badge icon circle */
+.badgeIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badgeNum {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+.badgeLbl {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  line-height: 1;
+  margin-top: 2px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.badgeGreen {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 1100px) {
+  .heroInner {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 90px 0 60px;
+    min-height: auto;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+
+  .heroContent {
+    align-items: center;
+  }
+
+  .subHeadline {
+    margin: 0 auto 32px;
+    text-align: center;
+  }
+
+  .mockupWrap {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .glassFrame {
+    max-width: 100%;
+  }
+
+  .heroImg {
+    height: 340px;
+  }
+
+  .badgeLeft {
+    left: 0%;
+    top: 38%;
+  }
+
+  .badgeTopRight {
+    top: 6%;
+    right: 1%;
+  }
+
+  .badgeBottomRight {
+    bottom: 6%;
+    right: 1%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 80px 0 52px;
+  }
+
+  .headline {
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .btnPrimary {
+    width: 100%;
+    justify-content: center;
+    font-size: 14px;
+    padding: 14px 22px;
+  }
+
+  .heroImg {
+    height: 260px;
+  }
+
+  .glassFrame {
+    border-radius: 20px;
+  }
+
+  .glassShine {
+    border-radius: 20px;
+  }
+
+  .glowBehind {
+    border-radius: 28px;
+  }
+
+  .floatBadge {
+    padding: 8px 12px;
+    gap: 7px;
+  }
+
+  .badgeLeft {
+    left: -2%;
+    top: 40%;
+  }
+
+  .badgeTopRight {
+    top: 4%;
+    right: 0%;
+  }
+
+  .badgeBottomRight {
+    bottom: 5%;
+    right: 0%;
+  }
+
+  .badgeNum {
+    font-size: 13px;
+  }
+
+  .badgeLbl {
+    font-size: 10px;
+  }
+
+  .badgeGreen {
+    font-size: 11px;
+  }
+
+  .badgeIcon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 400px) {
+  .headline {
+    font-size: 22px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .heroImg {
+    height: 220px;
+  }
+
+  .floatBadge {
+    display: none;
+  }
+}
